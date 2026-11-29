@@ -360,6 +360,17 @@
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
     }
+  
+    /* ── polish 2026-11 ── */
+    .step-list li { display: block !important; position: relative; padding-left: 2.6rem !important; line-height: 1.55; }
+    .step-list li::before { position: absolute; left: 0; top: .75rem; }
+    body { padding-bottom: 72px; }
+    @media (max-width: 560px) {
+      .hire-bar { gap: .4rem !important; right: .75rem !important; bottom: .75rem !important; }
+      .hire-bar a { padding: .5rem .85rem !important; font-size: .8rem !important; }
+    }
+
+    .grade-badge + .grade-badge { margin-left: .4rem; }
   </style>
 </head>
 <body>
@@ -373,12 +384,13 @@
     <div>
       <span class="eyebrow">Flagship Infrastructure Project</span>
       <span class="grade-badge">19.5 / 20</span>
+      <span class="grade-badge">● Live in production</span>
     </div>
 
     <h1>Secure Virtualised Micro Data Centre for Odoo SaaS</h1>
 
     <p class="hero-text">
-      A production-grade micro data centre, now running in production, built from the ground up on Proxmox —
+      A micro data centre built from the ground up on Proxmox and now running in production —
       orchestrating a multi-tenant Odoo SaaS platform across Docker Swarm, pfSense VLAN
       segmentation, HAProxy high availability, and GitLab CI/CD. Validated under live failure
       simulation with zero service disruption.
@@ -466,9 +478,6 @@
             <span><span class="tl-label">Live monitoring throughout</span> — Grafana dashboards show cluster state, request rate, and recovery in real time</span>
           </li>
         </ul>
-        <div class="card-actions">
-          <a class="btn btn-ghost" href="index.html">Back to Home</a>
-        </div>
       </div>
     </section>
 

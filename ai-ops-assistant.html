@@ -72,6 +72,7 @@
       color: #94a3b8;
       margin: 1rem 0;
       overflow-x: auto;
+      white-space: pre-wrap;
     }
     .output-preview .label { color: #38bdf8; font-weight: 700; }
     .output-preview .value { color: #e2e8f0; }
@@ -89,6 +90,20 @@
       padding: .3rem .75rem; border-radius: 6px;
       font-family: Inter, sans-serif;
     }
+  
+    /* ── polish 2026-11 ── */
+    .step-list li { display: block !important; position: relative; padding-left: 2.6rem !important; line-height: 1.55; }
+    .step-list li::before { position: absolute; left: 0; top: .75rem; }
+    body { padding-bottom: 72px; }
+    @media (max-width: 560px) {
+      .hire-bar { gap: .4rem !important; right: .75rem !important; bottom: .75rem !important; }
+      .hire-bar a { padding: .5rem .85rem !important; font-size: .8rem !important; }
+    }
+
+    .project-hero { max-width: none !important; }
+    .project-hero > * { max-width: 860px; }
+    .project-hero .back-link { display: block; width: fit-content; }
+    .stat-row { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
   </style>
 </head>
 <body>
@@ -225,10 +240,6 @@ Redeploy the pod. Verify readiness probe passes before routing traffic.</span>
         <div class="section-heading">
           <span class="section-kicker">Architecture</span>
           <h2>System overview</h2>
-        </div>
-
-        <div class="image-frame">
-          <img src="images/ai-ops-architecture.png" alt="Architecture diagram for the AI Ops Assistant project" />
         </div>
 
         <div class="overview-grid" style="margin-top:1.5rem;">
