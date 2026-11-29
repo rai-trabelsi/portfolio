@@ -83,7 +83,7 @@
       <span class="eyebrow">Cloud · Kubernetes · GitOps · Observability</span>
       <h1>CloudOps Lite Platform on Hetzner Cloud</h1>
       <p class="hero-text">
-        A production-inspired Kubernetes platform deployed on a real cloud VPS — not a local lab.
+        A production-inspired Kubernetes platform deployed on a real cloud VPS, not a local lab.
         Built with k3s, FluxCD GitOps, a containerised FastAPI service, Prometheus metrics collection,
         Grafana dashboards, and a custom CloudOps monitoring dashboard.
       </p>
@@ -145,12 +145,12 @@
         <div class="demo-panel">
           <p>
             CloudOps Lite demonstrates real DevOps and Platform Engineering practices on a live cloud environment.
-            The project went beyond a local Kubernetes lab — it was deployed publicly on Hetzner Cloud,
+            The project went beyond a local Kubernetes lab: it was deployed publicly on Hetzner Cloud,
             with GitOps-managed state, production-style observability, and a running API service.
           </p>
           <ul class="feature-list">
             <li>Hetzner VPS provisioned and running a k3s Kubernetes cluster in production mode</li>
-            <li>FluxCD synchronising the cluster state directly from the GitHub repository — zero manual kubectl apply</li>
+            <li>FluxCD synchronising the cluster state directly from the GitHub repository, with zero manual kubectl apply</li>
             <li>FastAPI microservice containerised, deployed via Kubernetes manifests, exposing <code>/health</code> and <code>/metrics</code></li>
             <li>Prometheus scraping application and infrastructure metrics on a live schedule</li>
             <li>Grafana dashboards visualising service uptime, request counts, and pod health</li>
@@ -193,7 +193,7 @@
         <div class="demo-panel">
           <ol class="step-list">
             <li><strong>Provision:</strong> Created a Hetzner Cloud VPS and installed k3s to bootstrap a lightweight production Kubernetes environment.</li>
-            <li><strong>GitOps setup:</strong> Installed FluxCD and bootstrapped it against the GitHub repository so all cluster changes flow through Git — no manual apply commands.</li>
+            <li><strong>GitOps setup:</strong> Installed FluxCD and bootstrapped it against the GitHub repository so all cluster changes flow through Git, with no manual apply commands.</li>
             <li><strong>Application deployment:</strong> Built a FastAPI microservice, containerised it with Docker, and wrote Kubernetes Deployment + Service manifests managed by Flux.</li>
             <li><strong>Metrics exposure:</strong> Added a Prometheus-compatible <code>/metrics</code> endpoint to the FastAPI service and a <code>/health</code> endpoint for liveness probes.</li>
             <li><strong>Observability stack:</strong> Deployed Prometheus via Kubernetes manifests (Flux-managed) to scrape application metrics; connected Grafana with pre-built dashboards.</li>
@@ -212,7 +212,7 @@
         <div class="overview-grid">
           <div class="info-card">
             <h3>Hetzner Cloud VPS</h3>
-            <p>Public cloud VPS — not localhost. Real egress, real IP, real latency. The platform runs on production infrastructure, not a desktop VM.</p>
+            <p>Public cloud VPS, not localhost. Real egress, real IP, real latency. The platform runs on production infrastructure, not a desktop VM.</p>
           </div>
           <div class="info-card">
             <h3>k3s Kubernetes</h3>
@@ -220,7 +220,7 @@
           </div>
           <div class="info-card">
             <h3>FluxCD GitOps</h3>
-            <p>Cluster state is always a reflection of the GitHub repository. Any commit triggers automatic reconciliation — no imperative kubectl commands.</p>
+            <p>Cluster state is always a reflection of the GitHub repository. Any commit triggers automatic reconciliation, with no imperative kubectl commands.</p>
           </div>
           <div class="info-card">
             <h3>FastAPI Microservice</h3>
@@ -246,7 +246,7 @@
         <div class="demo-panel">
           <ul class="feature-list">
             <li>Ability to deploy and operate Kubernetes workloads on a real public cloud VPS</li>
-            <li>Hands-on GitOps with FluxCD — not just theory, but a running reconciliation loop</li>
+            <li>Hands-on GitOps with FluxCD: not just theory, but a running reconciliation loop</li>
             <li>End-to-end observability: application exposes metrics, Prometheus collects them, Grafana visualises them</li>
             <li>Clean IaC project structure for reproducible, documented deployments</li>
             <li>API design with operational endpoints (/health, /metrics) following DevOps best practices</li>

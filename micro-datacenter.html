@@ -24,7 +24,7 @@
       --edge:   #e2e8f0;
       --surface:#f8fafc;
       --white:  #ffffff;
-      --accent: #2563eb;          /* electric blue — data-centre-grade */
+      --accent: #2563eb;          /* electric blue, data-centre-grade */
       --accent-pale: #eff6ff;
       --accent-mid:  #bfdbfe;
       --success:#16a34a;
@@ -390,7 +390,7 @@
     <h1>Secure Virtualised Micro Data Centre for Odoo SaaS</h1>
 
     <p class="hero-text">
-      A micro data centre built from the ground up on Proxmox and now running in production —
+      A micro data centre built from the ground up on Proxmox and now running in production,
       orchestrating a multi-tenant Odoo SaaS platform across Docker Swarm, pfSense VLAN
       segmentation, HAProxy high availability, and GitLab CI/CD. Validated under live failure
       simulation with zero service disruption.
@@ -453,29 +453,29 @@
       </div>
       <div class="demo-panel">
         <p style="font-size:.9rem; color:var(--ink-3); margin-bottom:1.25rem;">
-          The demo puts the platform under real stress — a node is deliberately killed mid-operation,
+          The demo puts the platform under real stress: a node is deliberately killed mid-operation,
           and the infrastructure responds automatically. No manual intervention. No downtime.
         </p>
         <ul class="timeline">
           <li>
             <span class="tl-icon">1</span>
-            <span><span class="tl-label">Node failure simulated</span> — a cluster node is interrupted while Odoo is serving traffic</span>
+            <span><span class="tl-label">Node failure simulated</span>: a cluster node is interrupted while Odoo is serving traffic</span>
           </li>
           <li>
             <span class="tl-icon">2</span>
-            <span><span class="tl-label">Automatic rescheduling</span> — Docker Swarm detects the failure and reschedules affected containers to healthy nodes</span>
+            <span><span class="tl-label">Automatic rescheduling</span>: Docker Swarm detects the failure and reschedules affected containers to healthy nodes</span>
           </li>
           <li>
             <span class="tl-icon">3</span>
-            <span><span class="tl-label">Odoo stays reachable</span> — HAProxy continues routing traffic throughout the disruption</span>
+            <span><span class="tl-label">Odoo stays reachable</span>: HAProxy continues routing traffic throughout the disruption</span>
           </li>
           <li>
             <span class="tl-icon">4</span>
-            <span><span class="tl-label">Redis failover triggered</span> — a replica takes over the cache layer without data loss</span>
+            <span><span class="tl-label">Redis failover triggered</span>: a replica takes over the cache layer without data loss</span>
           </li>
           <li>
             <span class="tl-icon">5</span>
-            <span><span class="tl-label">Live monitoring throughout</span> — Grafana dashboards show cluster state, request rate, and recovery in real time</span>
+            <span><span class="tl-label">Live monitoring throughout</span>: Grafana dashboards show cluster state, request rate, and recovery in real time</span>
           </li>
         </ul>
       </div>
@@ -489,7 +489,7 @@
       </div>
 
       <div class="image-frame">
-        <img src="images/architecture.png" alt="Architecture diagram — Micro Data Centre" />
+        <img src="images/architecture.png" alt="Architecture diagram of the Micro Data Centre" />
       </div>
 
       <!-- Terminal-style stack summary -->
@@ -510,7 +510,7 @@
         </div>
         <div class="info-card">
           <h3>pfSense</h3>
-          <p>Routing, firewalling, and VLAN-based segmentation across 10+ networks — enforcing strict isolation between tenant, management, DMZ, and Wi-Fi segments.</p>
+          <p>Routing, firewalling, and VLAN-based segmentation across 10+ networks, enforcing strict isolation between tenant, management, DMZ, and Wi-Fi segments.</p>
         </div>
         <div class="info-card">
           <h3>Docker Swarm</h3>
@@ -518,7 +518,7 @@
         </div>
         <div class="info-card">
           <h3>HAProxy</h3>
-          <p>Load balancing across replicated Odoo containers with backend health checks and traffic failover — keeping the application accessible during node disruptions.</p>
+          <p>Load balancing across replicated Odoo containers with backend health checks and traffic failover, keeping the application accessible during node disruptions.</p>
         </div>
         <div class="info-card">
           <h3>PostgreSQL & Redis</h3>
@@ -540,7 +540,7 @@
       <div class="feature-grid">
         <div class="feature-card">
           <h3>High Availability</h3>
-          <p>Replicated services, HAProxy failover, and Redis replica takeover — validated under live node interruption with zero downtime.</p>
+          <p>Replicated services, HAProxy failover, and Redis replica takeover, validated under live node interruption with zero downtime.</p>
         </div>
         <div class="feature-card">
           <h3>Network Segmentation</h3>
@@ -548,7 +548,7 @@
         </div>
         <div class="feature-card">
           <h3>CI/CD Automation</h3>
-          <p>GitLab pipeline covers validation, deployment, and post-deploy verification — cutting manual configuration effort by ~60%.</p>
+          <p>GitLab pipeline covers validation, deployment, and post-deploy verification, cutting manual configuration effort by ~60%.</p>
         </div>
         <div class="feature-card">
           <h3>Observability</h3>
@@ -560,7 +560,7 @@
         </div>
         <div class="feature-card">
           <h3>Failure Simulation</h3>
-          <p>Node kills and service interruptions tested under realistic load — proving the architecture holds before the grade submission.</p>
+          <p>Node kills and service interruptions tested under realistic load, proving the architecture holds before the grade submission.</p>
         </div>
       </div>
     </section>
@@ -591,7 +591,7 @@
           </li>
           <li>
             <strong>PostgreSQL & Redis replication:</strong>
-            Configured streaming replication for the database and Redis replica promotion — tested each failover path explicitly.
+            Configured streaming replication for the database and Redis replica promotion, then tested each failover path explicitly.
           </li>
           <li>
             <strong>GitLab CI/CD pipeline:</strong>
@@ -613,7 +613,7 @@
       </div>
       <div class="demo-panel">
         <ul class="feature-list">
-          <li>End-to-end ownership of a production-grade infrastructure platform — from VM provisioning to CI/CD and observability</li>
+          <li>End-to-end ownership of a production-grade infrastructure platform, from VM provisioning to CI/CD and observability</li>
           <li>Network engineering depth: VLAN design, firewall policy, and traffic isolation across 10+ segments</li>
           <li>Container orchestration beyond the basics: Swarm replica management, health-aware scheduling, and verified failover</li>
           <li>Database operations under pressure: replication, failover, and persistence strategy for a live SaaS workload</li>

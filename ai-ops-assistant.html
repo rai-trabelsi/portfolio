@@ -111,10 +111,10 @@
     <header class="project-hero">
       <a class="back-link" href="index.html">← Back to portfolio</a>
       <span class="eyebrow">AI · Infrastructure · Kubernetes · LLM</span>
-      <h1>AI Ops Assistant — Infrastructure Incident Diagnostics</h1>
+      <h1>AI Ops Assistant: Infrastructure Incident Diagnostics</h1>
       <p class="hero-text">
         A Kubernetes-deployed AI assistant that analyses infrastructure failure scenarios and returns
-        structured root cause analysis — summary, probable causes, verification commands, and
+        structured root cause analysis: summary, probable causes, verification commands, and
         remediation steps. Built with FastAPI, NGINX, and a locally hosted LLM via LM Studio.
         Tested against 25+ real-world failure patterns.
       </p>
@@ -122,7 +122,7 @@
       <div class="stat-row">
         <div class="stat-pill"><span class="num">25+</span><span class="lbl">Failure scenarios tested</span></div>
         <div class="stat-pill"><span class="num">4</span><span class="lbl">Output sections per diagnosis</span></div>
-        <div class="stat-pill"><span class="num">100%</span><span class="lbl">Local — no external API</span></div>
+        <div class="stat-pill"><span class="num">100%</span><span class="lbl">Local, no external API</span></div>
         <div class="stat-pill"><span class="num">k8s</span><span class="lbl">Fully containerised deployment</span></div>
       </div>
 
@@ -174,7 +174,7 @@
         <div class="demo-panel">
           <p>
             Infrastructure engineers typically spend significant time manually correlating logs, error codes,
-            and symptoms before identifying a root cause. This assistant automates the first-pass diagnostic step —
+            and symptoms before identifying a root cause. This assistant automates the first-pass diagnostic step:
             you submit a structured failure description, and the system returns an actionable analysis in seconds.
           </p>
           <p style="margin-top:.75rem;">
@@ -186,7 +186,7 @@
 <span class="head">── Incident Diagnosis Output ──────────────────────</span>
 
 <span class="label">SUMMARY</span>
-<span class="value">Service unavailable due to pod crashloop — likely caused by a
+<span class="value">Service unavailable due to pod crashloop, likely caused by a
 misconfigured environment variable pointing to an unreachable DB host.</span>
 
 <span class="label">PROBABLE CAUSES</span>
@@ -245,7 +245,7 @@ Redeploy the pod. Verify readiness probe passes before routing traffic.</span>
         <div class="overview-grid" style="margin-top:1.5rem;">
           <div class="info-card">
             <h3>Frontend Interface</h3>
-            <p>User-facing dashboard for submitting structured failure descriptions and viewing the diagnostic output — summary, causes, commands, and remediation steps.</p>
+            <p>User-facing dashboard for submitting structured failure descriptions and viewing the diagnostic output: summary, causes, commands, and remediation steps.</p>
           </div>
           <div class="info-card">
             <h3>FastAPI Backend</h3>
@@ -257,7 +257,7 @@ Redeploy the pod. Verify readiness probe passes before routing traffic.</span>
           </div>
           <div class="info-card">
             <h3>Local LLM via LM Studio</h3>
-            <p>A locally hosted language model serves inference — no external API calls, no data leaving the environment. Chosen for privacy, cost, and latency control.</p>
+            <p>A locally hosted language model serves inference. No external API calls, no data leaving the environment. Chosen for privacy, cost, and latency control.</p>
           </div>
           <div class="info-card">
             <h3>NGINX Reverse Proxy</h3>
@@ -265,7 +265,7 @@ Redeploy the pod. Verify readiness probe passes before routing traffic.</span>
           </div>
           <div class="info-card">
             <h3>Prompt Engineering</h3>
-            <p>Prompts are structured to enforce consistent four-part output — ensuring the LLM always returns actionable, formatted diagnostics rather than freeform text.</p>
+            <p>Prompts are structured to enforce consistent four-part output, ensuring the LLM always returns actionable, formatted diagnostics rather than freeform text.</p>
           </div>
         </div>
       </section>
@@ -279,12 +279,12 @@ Redeploy the pod. Verify readiness probe passes before routing traffic.</span>
         <div class="demo-panel">
           <ol class="step-list">
             <li><strong>Local LLM setup:</strong> Installed LM Studio, selected a model suitable for structured technical output, and validated that it could produce consistent formatted responses.</li>
-            <li><strong>Prompt design:</strong> Engineered prompts that force four-section output — summary, probable causes, verification commands, remediation — regardless of input format.</li>
+            <li><strong>Prompt design:</strong> Engineered prompts that force four-section output (summary, probable causes, verification commands, remediation) regardless of input format.</li>
             <li><strong>FastAPI backend:</strong> Built the <code>/api/analyze</code> endpoint to accept JSON failure payloads, inject them into the structured prompt, call the LM Studio API, and return parsed output.</li>
             <li><strong>Frontend:</strong> Built a simple interface for submitting scenarios and displaying structured diagnostic sections clearly.</li>
             <li><strong>Containerisation:</strong> Packaged both frontend and backend as Docker images with appropriate Dockerfiles for Kubernetes compatibility.</li>
             <li><strong>Kubernetes deployment:</strong> Wrote Deployment and Service manifests for both services; added NGINX as a reverse proxy to route frontend requests to the API.</li>
-            <li><strong>Testing:</strong> Ran 25+ failure scenarios covering network failures, misconfigurations, service issues, and API errors — validating output quality and consistency.</li>
+            <li><strong>Testing:</strong> Ran 25+ failure scenarios covering network failures, misconfigurations, service issues, and API errors, validating output quality and consistency.</li>
           </ol>
         </div>
       </section>
@@ -297,7 +297,7 @@ Redeploy the pod. Verify readiness probe passes before routing traffic.</span>
         </div>
         <div class="demo-panel">
           <ul class="feature-list">
-            <li>Practical application of LLM tooling to a real infrastructure problem — not a chatbot, a diagnostic tool</li>
+            <li>Practical application of LLM tooling to a real infrastructure problem: not a chatbot, a diagnostic tool</li>
             <li>Kubernetes deployment of a multi-service application with proper networking and proxying</li>
             <li>Prompt engineering skills: enforcing structured, operationally useful output from a local model</li>
             <li>FastAPI API design: typed endpoints, structured request/response, clear separation of concerns</li>
