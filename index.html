@@ -45,10 +45,18 @@
 
     /* ── Stats ──────────────────────────────────────────────── */
     .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(5, auto);
+      justify-content: start;
+      column-gap: 2.2rem;
+      row-gap: 1.2rem;
       margin-top: 2rem;
+    }
+    @media (max-width: 900px) {
+      .hero-stats { grid-template-columns: repeat(3, auto); }
+    }
+    @media (max-width: 560px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
     }
     .stat {
       display: flex;
@@ -102,6 +110,42 @@
     .visa-note strong { color: #0f172a; }
 
     .hero h1 { text-wrap: balance; max-width: 18ch; }
+    .hero-profile {
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+      padding: 0.5rem 1.1rem 0.5rem 0.5rem !important;
+    }
+    .hero-profile img { width: 52px !important; height: 52px !important; max-width: 52px !important; max-height: 52px !important; }
+    .hero-profile, .avail-badge { vertical-align: middle; }
+    .hero-content > .hero-profile + .avail-badge { margin-left: 0.6rem; margin-bottom: 1.2rem; }
+    .project-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #eff6ff; color: #2563eb; margin-bottom: 0.9rem;
+    }
+    .project-icon svg { width: 22px; height: 22px; }
+    .project-shot {
+      display: block; width: 100%; height: 190px; object-fit: cover; object-position: top;
+      border-radius: 12px; border: 1px solid #e2e8f0; margin: 0 0 1rem; background: #f8fafc;
+    }
+    /* Experience */
+    .xp-list { display: grid; gap: 14px; }
+    .xp-item {
+      display: grid; grid-template-columns: 190px 1fr; gap: 18px;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px 22px;
+    }
+    .xp-when { color: #64748b; font-size: .88rem; font-weight: 600; }
+    .xp-item h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+    .xp-org { color: #2563eb; font-weight: 600; font-size: .92rem; margin: 0 0 .5rem; }
+    .xp-item ul { margin: 0; padding-left: 1.1rem; color: #334155; }
+    .xp-item li { margin-bottom: .3rem; }
+    @media (max-width: 640px) { .xp-item { grid-template-columns: 1fr; gap: 6px; padding: 16px; } }
+    body { padding-bottom: 72px; }
+    @media (max-width: 560px) {
+      .hire-bar { gap: .4rem !important; }
+      .hire-bar a { padding: .55rem .9rem !important; font-size: .85rem !important; }
+    }
 
     /* ── About section ─────────────────────────────────────── */
     .about-text {
@@ -119,6 +163,7 @@
         <div class="nav-links">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
           <a href="https://github.com/rai-trabelsi" target="_blank" rel="noreferrer">GitHub</a>
           <a class="btn btn-small btn-ghost" href="mailto:rai.trabelsi@outlook.com">Contact</a>
@@ -136,7 +181,7 @@
 
         <div class="avail-badge">
           <span class="avail-dot"></span>
-         
+          Open to work · Junior DevOps / Cloud roles · Europe &amp; remote
         </div>
 
         <span class="eyebrow">Cloud · Infrastructure · DevOps · Platform Engineering</span>
@@ -164,8 +209,8 @@
             <span class="stat-label">VLANs engineered</span>
           </div>
           <div class="stat">
-            <span class="stat-num">3</span>
-            <span class="stat-label">Production-grade platforms built</span>
+            <span class="stat-num">1</span>
+            <span class="stat-label">Platform live in production</span>
           </div>
           <div class="stat">
             <span class="stat-num">25+</span>
@@ -173,7 +218,7 @@
           </div>
           <div class="stat">
             <span class="stat-num">60%</span>
-            <span class="stat-label">Deployment effort reduced via CI/CD</span>
+            <span class="stat-label">Less manual deployment work</span>
           </div>
         </div>
 
@@ -225,6 +270,7 @@
           <!-- Flagship -->
           <article class="project-card project-card-featured">
             <div class="project-badge">Flagship · Grade 19.5/20 · Live in production</div>
+            <img class="project-shot" src="images/architecture.png" alt="Architecture of the micro data centre: Proxmox, Docker Swarm, pfSense VLANs and HAProxy" loading="lazy" />
             <h3>Secure Virtualised Micro Data Centre for Odoo SaaS</h3>
             <p>
               High-availability infrastructure on Proxmox with Docker Swarm (5-node cluster),
@@ -245,7 +291,7 @@
 
           <!-- CloudOps Lite -->
           <article class="project-card">
-            <div class="project-icon">☸</div>
+            <img class="project-shot" src="images/Dashboard-Overview.jpeg" alt="CloudOps Lite dashboard showing cluster, API, Prometheus and Grafana health" loading="lazy" />
             <h3>CloudOps Lite Platform</h3>
             <p>
               Production-inspired Kubernetes platform on Hetzner Cloud using k3s, FluxCD GitOps,
@@ -265,7 +311,7 @@
 
           <!-- AI Ops -->
           <article class="project-card">
-            <div class="project-icon">🤖</div>
+            <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="12" rx="2"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5M2 12h3M19 12h3"/></svg></div>
             <h3>AI Ops Assistant</h3>
             <p>
               Kubernetes-deployed AI diagnostic assistant using FastAPI, NGINX, and a locally
@@ -284,6 +330,50 @@
         </div>
       </section>
 
+      <section id="experience" class="section">
+        <div class="section-heading">
+          <span class="section-kicker">Experience</span>
+          <h2>Where I have done this for real</h2>
+        </div>
+        <div class="xp-list">
+          <article class="xp-item">
+            <div class="xp-when">Oct 2025 – Jul 2026</div>
+            <div>
+              <h3>Freelance IT Consultant &amp; DevOps Engineer</h3>
+              <p class="xp-org">Independent · Tunis (remote &amp; on-site)</p>
+              <ul>
+                <li>Server setup, network configuration and deployment automation for multiple clients.</li>
+                <li>Infrastructure design and troubleshooting adapted to each client's operations.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="xp-item">
+            <div class="xp-when">Mar 2025 – Sep 2025</div>
+            <div>
+              <h3>DevOps &amp; Infrastructure Intern</h3>
+              <p class="xp-org">DIS4U Consulting &amp; Services · Tunis</p>
+              <ul>
+                <li>10+ on-site infrastructure projects for industrial and educational clients.</li>
+                <li>Linux servers for ERP and internal services; automated deployments cut manual effort by 60–70%.</li>
+                <li>Network segmentation and routing for better isolation and performance.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="xp-item">
+            <div class="xp-when">Aug 2024 – Oct 2024</div>
+            <div>
+              <h3>IT Infrastructure Intern</h3>
+              <p class="xp-org">Ekuity Capital · Tunis</p>
+              <ul>
+                <li>VMware ESXi environment of 10+ VMs: Active Directory, ERP, antivirus, ticketing.</li>
+                <li>FortiGate policies across VOIP, DMZ, Wi-Fi, CCTV and intranet VLANs for 50+ users; Veeam backup.</li>
+                <li>Cybersecurity awareness training for 40+ staff.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section id="skills" class="section">
         <div class="section-heading">
           <span class="section-kicker">Core stack</span>
@@ -293,34 +383,34 @@
         <div class="skills-grid">
           <div class="skill-block">
             <h3>Infrastructure & Cloud</h3>
-            <p>Hetzner Cloud, Proxmox VE, VMware ESXi, Linux, Ubuntu Server, virtualisation, high availability, backup and recovery</p>
+            <p>Proxmox VE, KVM, VMware ESXi, Hetzner Cloud, Linux (Ubuntu Server), Windows Server, Veeam backup</p>
           </div>
           <div class="skill-block">
             <h3>Networking & Security</h3>
-            <p>VLANs, pfSense, FortiGate, HAProxy, routing, segmentation, firewalling, reverse proxy, secure access</p>
+            <p>pfSense, FortiGate, VLANs, HAProxy, VPN, routing, Huawei switching</p>
           </div>
           <div class="skill-block">
             <h3>Containers & Orchestration</h3>
-            <p>Docker, Docker Swarm, Kubernetes, k3s, kind, deployments, services, namespaces, containerised workloads</p>
+            <p>Docker, Docker Swarm, Kubernetes, k3s, kind</p>
           </div>
           <div class="skill-block">
             <h3>DevOps & GitOps</h3>
-            <p>GitHub, GitLab CI/CD, FluxCD, GitOps workflows, Terraform, automation, deployment pipelines</p>
+            <p>GitLab CI/CD, FluxCD (GitOps), Terraform, GitHub</p>
           </div>
           <div class="skill-block">
             <h3>Monitoring & Observability</h3>
-            <p>Prometheus, Grafana, metrics endpoints, dashboards, service health checks, platform visibility</p>
+            <p>Prometheus, Grafana, health and metrics endpoints</p>
           </div>
           <div class="skill-block">
-            <h3>Backend & Infrastructure Code</h3>
-            <p>Python, FastAPI, REST APIs, Bash, Terraform, health check endpoints, metrics exposure</p>
+            <h3>Code, Data &amp; AI</h3>
+            <p>Python, FastAPI, REST APIs, Bash, PostgreSQL, Redis, local LLMs (LM Studio)</p>
           </div>
         </div>
       </section>
     </main>
 
     <footer style="padding: 2rem 1.5rem; text-align: center; font-family: Inter, sans-serif; font-size: .8rem; color: #94a3b8; border-top: 1px solid #f1f5f9;">
-      📍 Tunis, Tunisia·
+      📍 Tunis, Tunisia ·
       <a href="mailto:rai.trabelsi@outlook.com" style="color:#64748b;">rai.trabelsi@outlook.com</a>
     </footer>
   </div>
